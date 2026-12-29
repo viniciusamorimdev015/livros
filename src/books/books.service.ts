@@ -31,4 +31,16 @@ export class BooksService {
 
     return livro;
   }
+
+  remove(id: string) {
+    const indexLivro = this.livros.findIndex((l) => l.id === id);
+
+    if (indexLivro === -1) {
+      throw new NotFoundException(`Livro de id ${id} não encontrado`);
+    }
+
+    this.livros.splice(indexLivro, 1);
+
+    return `Livro de ID ${id} removido com sucesso!!`;
+  }
 }
